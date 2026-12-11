@@ -1,0 +1,8 @@
+node_modules/
+test-results/
+playwright-report/
+# material de diseño y herramientas locales, no forman parte de la entrega
+maqueta/
+maqueta-v2/
+maqueta-v3/
+.claude/
