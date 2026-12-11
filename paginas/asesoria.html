@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Solicita asesoría · Ruta Azul Export</title>
+  <meta name="description" content="Formulario para solicitar asesoría o registrar una intención de exportación.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..700&family=Inter:wght@900&display=swap">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/componentes.css">
+  <link rel="stylesheet" href="../css/paginas.css">
+  <script src="../js/idioma.js" defer></script>
+  <script src="../js/interfaz.js" defer></script>
+  <script src="../js/formulario.js" defer></script>
+</head>
+<body class="interior" data-titulo="form.titulo">
+  <header class="cabecera solida">
+    <button class="menu" type="button" aria-expanded="false" aria-controls="navegacion" aria-label="Menú" data-i18n-aria="nav.menu"><span></span></button>
+    <nav id="navegacion" aria-label="Principal" data-i18n-aria="nav.rotulo">
+      <a class="enlace" href="../index.html#mundo" data-i18n="nav.ruta">Ruta</a>
+      <a class="enlace" href="../index.html#proceso" data-i18n="nav.proceso">Proceso</a>
+      <a class="marca" href="../index.html">Ruta Azul</a>
+      <a class="enlace" href="documentos.html" data-i18n="nav.docs">Documentos</a>
+      <a class="enlace" href="../index.html#calcular" data-i18n="nav.costos">Costos</a>
+    </nav>
+    <div class="acciones">
+      <button class="idioma" type="button" aria-label="Cambiar idioma a inglés" data-i18n-aria="idioma.cambiar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/>
+        </svg>
+        <span data-i18n="idioma.codigo">EN</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <header class="titular">
+      <h1 data-i18n="form.titulo">Solicita asesoría</h1>
+      <p data-i18n="form.intro">Cuéntanos qué quieres exportar. Es una práctica académica: nada se envía ni se guarda.</p>
+    </header>
+
+    <form id="asesoria" class="formulario" novalidate>
+      <fieldset>
+        <legend data-i18n="form.contacto">Tus datos</legend>
+        <div class="rejilla">
+          <div>
+            <div class="campo">
+              <input id="f-nombre" name="nombre" type="text" placeholder=" " aria-describedby="error-nombre" autocomplete="name" required minlength="3" maxlength="60">
+              <label for="f-nombre" data-i18n="form.nombre">Nombre y apellido</label>
+            </div>
+            <p class="error" id="error-nombre"></p>
+          </div>
+          <div>
+            <div class="campo">
+              <input id="f-correo" name="correo" type="email" placeholder=" " aria-describedby="error-correo" autocomplete="email" required maxlength="80">
+              <label for="f-correo" data-i18n="form.correo">Correo electrónico</label>
+            </div>
+            <p class="error" id="error-correo"></p>
+          </div>
+          <div>
+            <div class="campo">
+              <input id="f-empresa" name="empresa" type="text" placeholder=" " aria-describedby="error-empresa" autocomplete="organization" maxlength="60">
+              <label for="f-empresa" data-i18n="form.empresa">Empresa (opcional)</label>
+            </div>
+            <p class="error" id="error-empresa"></p>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend data-i18n="form.envio">Tu envío</legend>
+        <div class="rejilla">
+          <div>
+            <div class="campo lista">
+              <select id="f-producto" name="producto" aria-describedby="error-producto" required>
+                <option value="" data-i18n="form.elige">Elige uno</option>
+                <option value="cafe" data-i18n="producto.cafe">Café venezolano</option>
+                <option value="cacao" data-i18n="cacao.titulo">Cacao</option>
+                <option value="frutas" data-i18n="mango.titulo">Mango</option>
+                <option value="ron" data-i18n="ron.titulo">Ron</option>
+                <option value="artesania" data-i18n="artesania.titulo">Artesanía</option>
+              </select>
+              <label for="f-producto" data-i18n="calc.producto">Producto</label>
+            </div>
+            <p class="error" id="error-producto"></p>
+          </div>
+          <div>
+            <div class="campo lista">
+              <select id="f-destino" name="destino" aria-describedby="error-destino">
+                <option value="china" data-i18n="pais.china">China</option>
+                <option value="espana" data-i18n="pais.espana">España</option>
+                <option value="paisesbajos" data-i18n="pais.paisesbajos">Países Bajos</option>
+                <option value="eeuu" data-i18n="pais.eeuu">Estados Unidos</option>
+              </select>
+              <label for="f-destino" data-i18n="calc.destino">País de destino</label>
+            </div>
+            <p class="error" id="error-destino"></p>
+          </div>
+          <div>
+            <div class="campo">
+              <input id="f-kilos" name="kilos" type="number" placeholder=" " aria-describedby="error-kilos" inputmode="numeric" required min="100" max="100000" step="100">
+              <label for="f-kilos" data-i18n="calc.peso">Peso estimado (kg)</label>
+            </div>
+            <p class="error" id="error-kilos"></p>
+          </div>
+        </div>
+        <fieldset class="opciones">
+          <legend data-i18n="calc.transporte">Tipo de transporte</legend>
+          <label><input type="radio" name="transporte" value="mar" required aria-describedby="error-transporte"> <span data-i18n="calc.mar">Marítimo</span></label>
+          <label><input type="radio" name="transporte" value="aire"> <span data-i18n="calc.aire">Aéreo</span></label>
+        </fieldset>
+        <p class="error" id="error-transporte"></p>
+        <fieldset class="opciones">
+          <legend data-i18n="form.tienes">Documentos que ya tienes</legend>
+          <label><input type="checkbox" name="documentos" value="factura"> <span data-i18n="doc.factura">Factura comercial</span></label>
+          <label><input type="checkbox" name="documentos" value="origen"> <span data-i18n="doc.origen">Certificado de origen</span></label>
+          <label><input type="checkbox" name="documentos" value="empaque"> <span data-i18n="doc.empaque">Lista de empaque</span></label>
+        </fieldset>
+          <div>
+            <div class="campo">
+              <textarea id="f-mensaje" name="mensaje" placeholder=" " maxlength="400" aria-describedby="error-mensaje"></textarea>
+              <label for="f-mensaje" data-i18n="form.mensaje">Mensaje (opcional)</label>
+            </div>
+            <p class="error" id="error-mensaje"></p>
+          </div>
+      </fieldset>
+
+      <div class="opciones">
+        <label><input type="checkbox" name="acepto" required aria-describedby="error-acepto"> <span data-i18n="form.acepto">Entiendo que es un ejercicio académico y que las cifras no son una cotización.</span></label>
+      </div>
+      <p class="error" id="error-acepto"></p>
+
+      <button class="enviar" type="submit" data-i18n="form.enviar">Revisar solicitud</button>
+    </form>
+
+    <section class="comprobante" id="resumen" tabindex="-1" hidden aria-labelledby="resumen-titulo">
+      <h2 id="resumen-titulo" data-i18n="form.resumen">Resumen de tu solicitud</h2>
+      <dl></dl>
+      <p class="nota" data-i18n="form.nota">Datos mostrados solo en tu navegador. No se enviaron a ningún servidor.</p>
+      <button class="enviar" type="button" id="editar" data-i18n="form.editar">Editar solicitud</button>
+    </section>
+  </main>
+
+  <footer>
+    <div class="pie-columnas">
+      <nav aria-label="Secciones" data-i18n-aria="pie.secciones">
+        <h2 data-i18n="pie.secciones">Secciones</h2>
+        <ul>
+          <li><a href="../index.html#mundo" data-i18n="nav.ruta">Ruta</a></li>
+          <li><a href="../index.html#proceso" data-i18n="nav.proceso">Proceso</a></li>
+          <li><a href="../index.html#calcular" data-i18n="nav.costos">Costos</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Páginas" data-i18n-aria="pie.paginas">
+        <h2 data-i18n="pie.paginas">Páginas</h2>
+        <ul>
+          <li><a href="documentos.html" data-i18n="nav.docs">Documentos</a></li>
+          <li><a href="asesoria.html" data-i18n="nav.asesoria">Asesoría</a></li>
+          <li><a href="aviso.html"><span data-i18n="pie.aviso">Aviso académico</span></a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Instituciones" data-i18n-aria="pie.instituciones">
+        <h2 data-i18n="pie.instituciones">Instituciones</h2>
+        <ul>
+          <li><a href="https://www.seniat.gob.ve" target="_blank" rel="noopener">SENIAT</a></li>
+          <li><a href="https://www.insai.gob.ve" target="_blank" rel="noopener">INSAI</a></li>
+          <li><a href="https://www.bolipuertos.gob.ve" target="_blank" rel="noopener">Bolipuertos</a></li>
+          <li><a href="http://english.customs.gov.cn" target="_blank" rel="noopener">GACC (China)</a></li>
+          <li><a href="https://www.wcoomd.org" target="_blank" rel="noopener">WCO</a></li>
+          <li><a href="https://www.wto.org" target="_blank" rel="noopener">WTO</a></li>
+        </ul>
+      </nav>
+    </div>
+    <p data-i18n="pie.proyecto">Proyecto universitario sin fines comerciales. 3D con Three.js (MIT). Barco generado con Tripo. Mapa: Natural Earth.</p>
+    <p data-i18n="pie.fotos">Fotos de Wikimedia Commons: café, MarkSweep (dominio público); cacao, Sannidhishetty (CC BY-SA 4.0); mango, Ivar Leidus (CC BY-SA 4.0); ron, ironypoisoning (CC BY-SA 2.0); artesanía, Wilfredo Rodríguez (CC0).</p>
+  </footer>
+</body>
+</html>

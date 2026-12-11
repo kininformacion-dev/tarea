@@ -16,6 +16,23 @@ Después abre http://localhost:8000
 
 Necesita internet para la tipografía y Three.js.
 
+## Publicar en GitHub Pages
+
+Todas las rutas son relativas y el archivo `.nojekyll` ya está incluido.
+
+1. Crea un repositorio vacío en GitHub.
+2. Conéctalo y sube las ramas:
+
+```bash
+git remote add origin https://github.com/TU-USUARIO/ruta-azul-export.git
+```
+
+```bash
+git push -u origin --all
+```
+
+3. En GitHub: **Settings → Pages → Deploy from a branch → `main` / `(root)`**.
+
 ## Ramas
 
 | Rama | Contenido |
@@ -24,7 +41,7 @@ Necesita internet para la tipografía y Three.js.
 | `act-1-estructura` | HTML5 semántico, metadatos, página inicial, barco 3D y cambio de idioma |
 | `act-2-estilos-multimedia` | Tipografías, banda animada con CSS, listas, divisores, imágenes optimizadas y diseño responsive |
 | `act-3-navegacion` | Anclas internas, páginas locales, enlaces institucionales e `iframe` |
-| `act-4-formulario` | Pendiente |
+| `act-4-formulario` | Formulario HTML5 con validación, mensajes de error, resumen y preparación para GitHub Pages |
 
 ## Archivos
 
@@ -36,10 +53,11 @@ Necesita internet para la tipografía y Three.js.
 | `js/calculadora.js` | Costo estimado de ejemplo |
 | `js/app.js` | Animaciones con el scroll |
 | `js/interfaz.js` | Menú móvil y pausa de la banda |
+| `js/formulario.js` | Validación y resumen del formulario |
 | `js/portada.js` | Entrada, cursor, carrusel de productos y carta |
 | `js/escenas.js`, `js/modelos.js` | Mar, globo y barco en 3D |
 | `js/tierra.js` | Puntos de los continentes |
-| `paginas/` | Documentos y destinos, ficha del puerto (en `iframe`) y aviso académico |
+| `paginas/` | Documentos y destinos, ficha del puerto (en `iframe`), asesoría y aviso académico |
 | `tests/` | Pruebas con Playwright (`npx playwright test`) |
 
 ## Créditos
