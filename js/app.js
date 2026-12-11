@@ -7,7 +7,7 @@ const $$ = (s) => [...document.querySelectorAll(s)];
 const portada = $('.portada');
 const mundo = $('.mundo');
 const circulo = $('.circulo');
-const titulo = $('h1');
+const cabecera = $('.cabecera');
 const paradas = $$('.parada');
 const avance = $('.avance b');
 
@@ -33,15 +33,15 @@ const visible = (seccion) => {
 };
 
 function cuadro(ms) {
+  cabecera.classList.toggle('solida', window.scrollY > 20);
   const quieto = reducir.matches;
   const t = quieto ? 0 : ms / 1000;
 
   if (visible(portada)) {
     const p = quieto ? 0 : progreso(portada);
     mar?.pintar(p, t);
-    // el título se retira y el punto negro crece hasta cubrir todo
-    titulo.style.opacity = 1 - tramo(p, .02, .2);
-    circulo.style.setProperty('--r', `${tramo(p, .3, .78) ** 2 * 100}%`);
+    // el punto de tinta crece hasta cubrir todo
+    circulo.style.setProperty('--r', `${tramo(p, .18, .72) ** 2 * 110}%`);
     circulo.style.setProperty('--texto', tramo(p, .68, .84));
   }
 

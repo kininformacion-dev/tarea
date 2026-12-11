@@ -10,10 +10,11 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230A1F44'/%3E%3Cpath d='M5 14q5.5-5 11 0t11 0M5 22q5.5-5 11 0t11 0' fill='none' stroke='%235BAFF9' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..700&family=IBM+Plex+Mono&family=Inter:wght@900&display=swap">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/componentes.css">
   <link rel="stylesheet" href="css/secciones.css">
+  <link rel="stylesheet" href="css/portada.css">
   <link rel="stylesheet" href="css/responsive.css">
   <!-- Three.js dibuja el barco y el globo en 3D -->
   <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js" defer></script>
@@ -24,30 +25,97 @@
   <script src="js/modelos.js" defer></script>
   <script src="js/escenas.js" defer></script>
   <script src="js/app.js" defer></script>
+  <script src="js/portada.js" defer></script>
 </head>
 <body>
+  <!-- Entrada: el nombre se dibuja sobre tinta y se abre hacia la página -->
+  <div class="entrada" aria-hidden="true">
+    <svg viewBox="0 0 1000 380">
+      <g class="en-trazo"><text x="500" y="190" textLength="940" lengthAdjust="spacingAndGlyphs">RUTA AZUL</text><text x="500" y="340" textLength="620" lengthAdjust="spacingAndGlyphs">EXPORT</text></g>
+      <g class="en-luz"><text x="500" y="190" textLength="940" lengthAdjust="spacingAndGlyphs">RUTA AZUL</text><text x="500" y="340" textLength="620" lengthAdjust="spacingAndGlyphs">EXPORT</text></g>
+    </svg>
+  </div>
+  <div class="cursor" aria-hidden="true"></div>
+
   <header class="cabecera">
-    <a class="marca" href="#inicio">Ruta Azul</a>
+    <p class="estado"><span class="punto" aria-hidden="true"></span><span data-i18n="nav.estado">Puerto Cabello</span> · <strong data-i18n="nav.detalle">Rumbo a Shanghái</strong></p>
     <nav aria-label="Principal" data-i18n-aria="nav.rotulo">
-      <a href="#mundo" data-i18n="nav.ruta">Ruta</a>
+      <a class="enlace" href="#mundo" data-i18n="nav.ruta">Ruta</a>
+      <a class="marca" href="#inicio">Ruta Azul</a>
+      <a class="enlace" href="#calcular" data-i18n="nav.costos">Costos</a>
+    </nav>
+    <div class="acciones">
       <button class="idioma" type="button" aria-label="Cambiar idioma a inglés" data-i18n-aria="idioma.cambiar">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
           <circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/>
         </svg>
         <span data-i18n="idioma.codigo">EN</span>
       </button>
-      <a class="boton" href="#calcular" data-i18n="nav.calcular">Calcular exportación</a>
-    </nav>
+      <a class="pildora" href="#calcular"><span data-i18n="nav.calcular">Calcular</span><span class="disco" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+    </div>
   </header>
 
   <main>
-    <!-- 1. El barco sobre las olas; un punto negro crece y cubre la pantalla -->
+    <!-- 1. Portada editorial: nombre gigante, barco, productos y carta -->
     <section class="portada" id="inicio">
       <div class="fija">
-        <canvas id="lienzo-mar" role="img" aria-label="Barco visto de frente navegando entre olas" data-i18n-aria="portada.barco"></canvas>
+        <svg class="filtros" width="0" height="0" aria-hidden="true">
+          <filter id="contorno"><feMorphology in="SourceAlpha" operator="erode" radius="2" result="dentro"/><feComposite in="SourceGraphic" in2="dentro" operator="out"/></filter>
+        </svg>
+        <h1 class="oculto" data-i18n="portada.titulo">Desde Venezuela hacia el mundo</h1>
+
+        <div class="nombre solido" aria-hidden="true">
+          <svg class="linea-1" viewBox="0 0 1000 150"><text x="0" y="146" textLength="1000" lengthAdjust="spacingAndGlyphs">VENEZUELA</text></svg>
+          <svg class="linea-2" viewBox="0 0 1000 150"><text x="0" y="146" textLength="1000" lengthAdjust="spacingAndGlyphs" data-i18n="portada.nombre">AL MUNDO</text></svg>
+        </div>
+        <div class="nombre trazo" aria-hidden="true">
+          <svg class="linea-1" viewBox="0 0 1000 150"><text x="0" y="146" textLength="1000" lengthAdjust="spacingAndGlyphs">VENEZUELA</text></svg>
+          <svg class="linea-2" viewBox="0 0 1000 150"><text x="0" y="146" textLength="1000" lengthAdjust="spacingAndGlyphs" data-i18n="portada.nombre">AL MUNDO</text></svg>
+        </div>
+
+        <canvas id="lienzo-mar" role="img" aria-label="Barco visto de frente" data-i18n-aria="portada.barco"></canvas>
         <img class="respaldo" src="assets/img/barco-frente.svg" alt="">
-        <h1 data-i18n-html="portada.titulo">Desde Venezuela<br>hacia el mundo</h1>
-        <div class="circulo"><p data-i18n-html="portada.lema">Calcula, planifica<br>y exporta.</p></div>
+        <div class="olas" aria-hidden="true"><i></i><i></i></div>
+
+        <div class="intro">
+          <p class="roles"><span data-i18n="cafe.titulo">Café</span><b aria-hidden="true">/</b><span data-i18n="cacao.titulo">Cacao</span><b aria-hidden="true">/</b><span data-i18n="ron.titulo">Ron</span></p>
+          <p class="lema" data-i18n-html="portada.lema">Calcula, planifica<br>y exporta.</p>
+          <hr>
+          <p class="descripcion" data-i18n="portada.descripcion">Desde Venezuela hacia el mundo: tus productos, con ruta, costos y tiempos claros.</p>
+        </div>
+
+        <aside class="estante" aria-label="Productos" data-i18n-aria="portada.productos">
+          <div class="libros">
+            <a class="libro activo" href="#calcular" data-producto="cafe">
+              <span class="tomo"><span class="lomo" aria-hidden="true"></span><span class="tapa"><img src="assets/img/cafe.webp" alt=""><strong data-i18n="cafe.titulo">Café</strong><small>Venezuela</small></span></span>
+            </a>
+            <a class="libro" href="#calcular" data-producto="cacao">
+              <span class="tomo"><span class="lomo" aria-hidden="true"></span><span class="tapa"><img src="assets/img/cacao.webp" alt=""><strong data-i18n="cacao.titulo">Cacao</strong><small>Venezuela</small></span></span>
+            </a>
+            <a class="libro" href="#calcular" data-producto="frutas">
+              <span class="tomo"><span class="lomo" aria-hidden="true"></span><span class="tapa"><img src="assets/img/frutas.webp" alt=""><strong data-i18n="mango.titulo">Mango</strong><small>Venezuela</small></span></span>
+            </a>
+            <a class="libro" href="#calcular" data-producto="ron">
+              <span class="tomo"><span class="lomo" aria-hidden="true"></span><span class="tapa"><img src="assets/img/ron.webp" alt=""><strong data-i18n="ron.titulo">Ron</strong><small>Venezuela</small></span></span>
+            </a>
+            <a class="libro" href="#calcular" data-producto="artesania">
+              <span class="tomo"><span class="lomo" aria-hidden="true"></span><span class="tapa"><img src="assets/img/artesania.webp" alt=""><strong data-i18n="artesania.titulo">Artesanía</strong><small>Venezuela</small></span></span>
+            </a>
+          </div>
+        </aside>
+
+        <section class="carta" aria-label="Carta de embarque" data-i18n-aria="carta.titulo">
+          <p class="oculto" data-i18n="carta.resumen">Café, cacao, mango, ron y artesanía viajan de Venezuela al mundo.</p>
+          <div aria-hidden="true">
+            <p class="carta-titulo" data-i18n="carta.titulo">Carta de embarque</p>
+            <span class="sello" data-i18n="carta.sello">Zarpa</span>
+            <p class="saludo" data-i18n="carta.saludo">Querido puerto:</p>
+            <p class="texto"><span id="escrito"></span><i></i></p>
+            <p class="contador" id="contador">01 / 03</p>
+          </div>
+        </section>
+
+        <div class="circulo"><p data-i18n-html="portada.circulo">Del puerto<br>al mundo.</p></div>
       </div>
     </section>
 

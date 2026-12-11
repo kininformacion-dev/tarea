@@ -1,16 +1,10 @@
 /* ---------- Pantallas estrechas ---------- */
 @media (max-width: 800px) {
-  .cabecera nav a:not(.boton) { display: none; }
-  .circulo { clip-path: circle(calc(7px + var(--r, 0%)) at 50% 66%); }
   .paradas { top: auto; bottom: 56px; left: 24px; right: 24px; width: auto; height: 42svh; }
   .parada { justify-content: flex-end; gap: 8px; text-align: center; align-items: center; }
   .parada img { width: auto; height: 18svh; margin: 0; }
   .tarjeta { grid-template-columns: 1fr; }
   .tarjeta form, .resumen { padding: 22px; }
-  .cabecera { padding-left: 14px; }
-  .cabecera nav { gap: 8px; }
-  .cabecera .boton { padding: 9px 12px; font-size: .8rem; }
-  .cabecera .idioma { padding: 0 10px; }
 }
 
 /* ---------- Movimiento reducido: sin secciones fijas, todo se lee en orden ---------- */

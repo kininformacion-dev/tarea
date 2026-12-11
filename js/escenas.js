@@ -23,38 +23,24 @@ function crearLienzo(canvas, fov) {
   return { render, escena, camara, ajustar, dibujar: () => render.render(escena, camara) };
 }
 
-// ---------- 1. El barco de frente sobre las olas ----------
+// ---------- 1. El barco de frente (el fondo y las olas son CSS) ----------
 function escenaMar(canvas) {
   const L = crearLienzo(canvas, 36);
-  L.escena.fog = new THREE.Fog(0xcfe8ff, 30, 85);
-
-  const geo = new THREE.PlaneGeometry(190, 130, 190, 150);
-  geo.rotateX(-Math.PI / 2);
-  const mar = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: 0x0f5fb8, roughness: .45, metalness: .15, flatShading: true }));
-  mar.position.z = -30;
   const barco = Modelos.barco();
   barco.scale.setScalar(1.6);
-  L.escena.add(mar, barco);
+  L.escena.add(barco);
 
-  // Altura de la ola en un punto: suma de tres ondas
-  const ola = (x, z, t) =>
-    Math.sin(x * .55 + t * 1.3) * .17 + Math.sin(z * .8 - t * 2) * .13 + Math.sin((x + z) * 1.7 + t * 2.6) * .05;
-
-  const p0 = geo.attributes.position;
   return {
     pintar(p, t) {
       L.ajustar();
-      for (let i = 0; i < p0.count; i++) p0.setY(i, ola(p0.getX(i), p0.getZ(i) - 30, t));
-      p0.needsUpdate = true;
-
       const cerca = suave(tramo(p, 0, .6));
-      barco.position.set(0, ola(0, 0, t) * .5 - .05, cerca * 3.2);
-      barco.rotation.set(Math.sin(t * 1.1) * .015, 0, Math.sin(t * .8) * .025);
+      barco.position.set(0, Math.sin(t * 1.3) * .08, cerca * 3);
+      barco.rotation.set(Math.sin(t * 1.1) * .012, 0, Math.sin(t * .8) * .02);
 
       // en pantallas verticales la cámara se aleja para que el barco quepa
       const lejos = Math.max(1, .85 / L.camara.aspect);
-      L.camara.position.set(0, 2.5 - cerca * .4, 7 + 11 * lejos);
-      L.camara.lookAt(0, 3.4 - cerca * .6, 0);
+      L.camara.position.set(0, 3.4 - cerca * .4, 5.5 + 9.5 * lejos);
+      L.camara.lookAt(0, 2.2, 0);
       L.dibujar();
     },
   };
