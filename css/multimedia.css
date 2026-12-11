@@ -1,0 +1,37 @@
+/* ---------- Banda animada ---------- */
+.banda { display: flex; align-items: center; background: var(--tinta); color: #fff; overflow: hidden; }
+.banda-pista { display: flex; flex: 1; min-width: 0; overflow: hidden; }
+.banda ul { display: flex; flex: none; min-width: 100%; justify-content: space-around; list-style: none; animation: marquesina 24s linear infinite; }
+.banda li { display: flex; align-items: center; gap: 32px; padding: 18px 16px; font: 900 1.3rem/1 Inter, system-ui, sans-serif; text-transform: uppercase; white-space: nowrap; }
+.banda li::after { content: ""; width: 8px; height: 8px; margin-left: 16px; border-radius: 50%; background: #5BAFF9; }
+@keyframes marquesina { to { transform: translateX(-100%); } }
+.banda:hover ul, .banda.pausada ul { animation-play-state: paused; }
+.banda-pausa { flex: none; display: grid; place-items: center; width: 44px; height: 44px; margin: 0 8px; border: 1px solid rgb(255 255 255 / .35); border-radius: 50%; background: none; cursor: pointer; }
+.banda-pausa::before { content: ""; width: 4px; height: 14px; border: solid #fff; border-width: 0 4px; box-sizing: content-box; }
+.banda.pausada .banda-pausa::before { width: 0; height: 0; border-width: 7px 0 7px 11px; border-color: transparent transparent transparent #fff; margin-left: 3px; }
+
+/* ---------- Ruta de exportación ---------- */
+.pasos { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: clamp(24px, 6vw, 96px); padding: 112px clamp(16px, 6vw, 96px); background: #fff; }
+.pasos h2 { align-self: start; position: sticky; top: 112px; font-size: clamp(2.2rem, 5vw, 4.4rem); color: var(--acento); }
+.pasos ol { list-style: none; counter-reset: paso; border-top: 2px solid var(--tinta); }
+.pasos li { counter-increment: paso; display: grid; grid-template-columns: 96px 1fr; column-gap: 24px; align-items: baseline; padding: 32px 0; border-bottom: 1px solid var(--azul-200); }
+.pasos li::before { content: counter(paso, decimal-leading-zero); grid-row: span 2; font: 900 3.4rem/1 Inter, system-ui, sans-serif; color: var(--azul-200); transition: color 200ms ease; }
+.pasos h3 { font-size: 1.35rem; }
+.pasos p { margin-top: 6px; max-width: 46ch; color: #52627d; }
+@media (hover: hover) { .pasos li:hover::before { color: var(--acento); } }
+
+@media (max-width: 800px) {
+  .pasos { grid-template-columns: 1fr; padding-block: 64px; }
+  .pasos h2 { position: static; }
+  .pasos li { grid-template-columns: 56px 1fr; column-gap: 12px; }
+  .pasos li::before { font-size: 2rem; }
+  .banda li { font-size: 1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .banda ul { animation: none; flex-wrap: wrap; flex: 1; }
+  .banda ul[aria-hidden], .banda-pausa { display: none; }
+}
+
+/* al saltar con un ancla, la cabecera no tapa el título */
+.banda, #proceso, #calcular { scroll-margin-top: 76px; }

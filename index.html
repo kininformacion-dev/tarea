@@ -15,11 +15,13 @@
   <link rel="stylesheet" href="css/componentes.css">
   <link rel="stylesheet" href="css/secciones.css">
   <link rel="stylesheet" href="css/portada.css">
+  <link rel="stylesheet" href="css/multimedia.css">
   <link rel="stylesheet" href="css/responsive.css">
   <!-- Three.js dibuja el barco y el globo en 3D -->
   <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js" defer></script>
   <script src="js/idioma.js" defer></script>
+  <script src="js/interfaz.js" defer></script>
   <script src="js/calculadora.js" defer></script>
   <script src="js/tierra.js" defer></script>
   <script src="js/modelos.js" defer></script>
@@ -39,9 +41,11 @@
 
   <header class="cabecera">
     <p class="estado"><span class="punto" aria-hidden="true"></span><span data-i18n="nav.estado">Puerto Cabello</span> · <strong data-i18n="nav.detalle">Rumbo a Shanghái</strong></p>
-    <nav aria-label="Principal" data-i18n-aria="nav.rotulo">
+    <button class="menu" type="button" aria-expanded="false" aria-controls="navegacion" aria-label="Menú" data-i18n-aria="nav.menu"><span></span></button>
+    <nav id="navegacion" aria-label="Principal" data-i18n-aria="nav.rotulo">
       <a class="enlace" href="#mundo" data-i18n="nav.ruta">Ruta</a>
       <a class="marca" href="#inicio">Ruta Azul</a>
+      <a class="enlace" href="#proceso" data-i18n="nav.proceso">Proceso</a>
       <a class="enlace" href="#calcular" data-i18n="nav.costos">Costos</a>
     </nav>
     <div class="acciones">
@@ -87,19 +91,19 @@
         <aside class="estante" aria-label="Productos" data-i18n-aria="portada.productos">
           <div class="libros">
             <a class="libro activo" href="#calcular" data-producto="cafe">
-              <span class="tomo"><span class="lomo" aria-hidden="true"></span><span class="tapa"><img src="assets/img/cafe.webp" alt=""><strong data-i18n="cafe.titulo">Café</strong><small>Venezuela</small></span></span>
+              <span class="tomo"><span class="lomo" aria-hidden="true"></span><span class="tapa"><img src="assets/img/cafe.webp" width="1200" height="900" loading="lazy" decoding="async" alt=""><strong data-i18n="cafe.titulo">Café</strong><small>Venezuela</small></span></span>
             </a>
             <a class="libro" href="#calcular" data-producto="cacao">
-              <span class="tomo"><span class="lomo" aria-hidden="true"></span><span class="tapa"><img src="assets/img/cacao.webp" alt=""><strong data-i18n="cacao.titulo">Cacao</strong><small>Venezuela</small></span></span>
+              <span class="tomo"><span class="lomo" aria-hidden="true"></span><span class="tapa"><img src="assets/img/cacao.webp" width="800" height="602" loading="lazy" decoding="async" alt=""><strong data-i18n="cacao.titulo">Cacao</strong><small>Venezuela</small></span></span>
             </a>
             <a class="libro" href="#calcular" data-producto="frutas">
-              <span class="tomo"><span class="lomo" aria-hidden="true"></span><span class="tapa"><img src="assets/img/frutas.webp" alt=""><strong data-i18n="mango.titulo">Mango</strong><small>Venezuela</small></span></span>
+              <span class="tomo"><span class="lomo" aria-hidden="true"></span><span class="tapa"><img src="assets/img/frutas.webp" width="800" height="533" loading="lazy" decoding="async" alt=""><strong data-i18n="mango.titulo">Mango</strong><small>Venezuela</small></span></span>
             </a>
             <a class="libro" href="#calcular" data-producto="ron">
-              <span class="tomo"><span class="lomo" aria-hidden="true"></span><span class="tapa"><img src="assets/img/ron.webp" alt=""><strong data-i18n="ron.titulo">Ron</strong><small>Venezuela</small></span></span>
+              <span class="tomo"><span class="lomo" aria-hidden="true"></span><span class="tapa"><img src="assets/img/ron.webp" width="800" height="533" loading="lazy" decoding="async" alt=""><strong data-i18n="ron.titulo">Ron</strong><small>Venezuela</small></span></span>
             </a>
             <a class="libro" href="#calcular" data-producto="artesania">
-              <span class="tomo"><span class="lomo" aria-hidden="true"></span><span class="tapa"><img src="assets/img/artesania.webp" alt=""><strong data-i18n="artesania.titulo">Artesanía</strong><small>Venezuela</small></span></span>
+              <span class="tomo"><span class="lomo" aria-hidden="true"></span><span class="tapa"><img src="assets/img/artesania.webp" width="800" height="520" loading="lazy" decoding="async" alt=""><strong data-i18n="artesania.titulo">Artesanía</strong><small>Venezuela</small></span></span>
             </a>
           </div>
         </aside>
@@ -119,6 +123,12 @@
       </div>
     </section>
 
+    <!-- Banda animada con CSS (sin la etiqueta obsoleta marquee) -->
+    <div class="banda">
+      <div class="banda-pista"><ul><li data-i18n="banda.1">Venezuela</li><li data-i18n="cafe.titulo">Café</li><li data-i18n="banda.3">Comercio internacional</li><li data-i18n="pais.china">China</li><li data-i18n="banda.5">Exportación segura</li></ul><ul aria-hidden="true"><li data-i18n="banda.1">Venezuela</li><li data-i18n="cafe.titulo">Café</li><li data-i18n="banda.3">Comercio internacional</li><li data-i18n="pais.china">China</li><li data-i18n="banda.5">Exportación segura</li></ul></div>
+      <button type="button" class="banda-pausa" aria-pressed="false" aria-label="Pausar la banda" data-i18n-aria="banda.pausa"></button>
+    </div>
+
     <!-- 2. El barco cruza el mundo mientras pasan los productos -->
     <section class="mundo" id="mundo" aria-label="Ruta de Venezuela a China" data-i18n-aria="mundo.rotulo">
       <div class="fija">
@@ -129,27 +139,27 @@
             <p data-i18n="zarpa.texto">Cinco productos venezolanos, una ruta por mar.</p>
           </article>
           <article class="parada">
-            <img src="assets/img/cafe.webp" alt="Granos de café tostados" data-i18n-alt="cafe.alt">
+            <img src="assets/img/cafe.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Granos de café tostados" data-i18n-alt="cafe.alt">
             <h2 data-i18n="cafe.titulo">Café</h2>
             <p data-i18n="cafe.texto">De la montaña a la taza.</p>
           </article>
           <article class="parada">
-            <img src="assets/img/cacao.webp" alt="Mazorcas de cacao" data-i18n-alt="cacao.alt">
+            <img src="assets/img/cacao.webp" width="800" height="602" loading="lazy" decoding="async" alt="Mazorcas de cacao" data-i18n-alt="cacao.alt">
             <h2 data-i18n="cacao.titulo">Cacao</h2>
             <p data-i18n="cacao.texto">Aroma fino que el chocolatero reconoce.</p>
           </article>
           <article class="parada">
-            <img src="assets/img/frutas.webp" alt="Mangos maduros" data-i18n-alt="mango.alt">
+            <img src="assets/img/frutas.webp" width="800" height="533" loading="lazy" decoding="async" alt="Mangos maduros" data-i18n-alt="mango.alt">
             <h2 data-i18n="mango.titulo">Mango</h2>
             <p data-i18n="mango.texto">Viaja en frío para llegar en su punto.</p>
           </article>
           <article class="parada">
-            <img src="assets/img/ron.webp" alt="Barriles de ron en una bodega" data-i18n-alt="ron.alt">
+            <img src="assets/img/ron.webp" width="800" height="533" loading="lazy" decoding="async" alt="Barriles de ron en una bodega" data-i18n-alt="ron.alt">
             <h2 data-i18n="ron.titulo">Ron</h2>
             <p data-i18n="ron.texto">Añejado en barrica, embalado en cajas.</p>
           </article>
           <article class="parada">
-            <img src="assets/img/artesania.webp" alt="Artesanías venezolanas: cuatros, maracas y cestas" data-i18n-alt="artesania.alt">
+            <img src="assets/img/artesania.webp" width="800" height="520" loading="lazy" decoding="async" alt="Artesanías venezolanas: cuatros, maracas y cestas" data-i18n-alt="artesania.alt">
             <h2 data-i18n="artesania.titulo">Artesanía</h2>
             <p data-i18n="artesania.texto">Piezas únicas, protegidas una por una.</p>
           </article>
@@ -160,6 +170,29 @@
         </div>
         <div class="avance" aria-hidden="true"><span>Venezuela</span><i><b></b></i><span data-i18n="pais.china">China</span></div>
       </div>
+    </section>
+
+    <!-- Ruta de exportación: lista ordenada con líneas divisorias -->
+    <section class="pasos" id="proceso">
+      <h2 data-i18n="pasos.titulo">Ruta de exportación</h2>
+      <ol>
+        <li>
+          <h3 data-i18n="paso.1">Registrar el producto</h3>
+          <p data-i18n="paso.1.texto">Define qué envías, cuánto pesa y cómo se empaca.</p>
+        </li>
+        <li>
+          <h3 data-i18n="paso.2">Preparar documentos</h3>
+          <p data-i18n="paso.2.texto">Reúne la factura, el certificado de origen y la lista de empaque.</p>
+        </li>
+        <li>
+          <h3 data-i18n="paso.3">Coordinar el transporte</h3>
+          <p data-i18n="paso.3.texto">Elige mar o aire, reserva el espacio y planifica la salida.</p>
+        </li>
+        <li>
+          <h3 data-i18n="paso.4">Enviar la mercancía</h3>
+          <p data-i18n="paso.4.texto">La carga pasa la aduana, zarpa y se sigue hasta el destino.</p>
+        </li>
+      </ol>
     </section>
 
     <!-- 3. Calculadora: datos a la izquierda, resumen de la ruta a la derecha -->

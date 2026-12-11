@@ -41,3 +41,17 @@ test('todas las claves de idioma existen en español e inglés', async ({ page }
   });
   expect(faltan).toEqual([]);
 });
+
+test('la banda se puede pausar y la ruta tiene cuatro pasos', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('#proceso li')).toHaveCount(4);
+  await page.getByRole('button', { name: 'Pausar la banda' }).click();
+  await expect(page.locator('.banda')).toHaveClass(/pausada/);
+});
+
+test('en el móvil el menú muestra los enlaces', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 780 });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Menú' }).click();
+  await expect(page.getByRole('link', { name: 'Proceso' })).toBeVisible();
+});
