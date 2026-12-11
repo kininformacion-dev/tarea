@@ -77,12 +77,6 @@ html:not(.anima) .circulo { display: none; }
 @keyframes iluminar { to { clip-path: circle(120% at 0 60%); } }
 
 @media (max-width: 1023px) {
-  .estado { display: none; }
-  .cabecera { grid-template-columns: auto 1fr; padding-inline: 14px; }
-  .cabecera nav { grid-column: 1; }
-  .cabecera nav .enlace { display: none; }
-  .cabecera .marca { font-size: 21px; }
-  .acciones { grid-column: 2; gap: 8px; }
   .portada .fija { --u: .94vw; }
   .linea-1 { top: 92px; width: calc(100vw - 32px); left: 16px; }
   .linea-2 { top: calc(98px + 15.5vw); width: calc(100vw - 32px); right: 16px; }

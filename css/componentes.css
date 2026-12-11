@@ -60,3 +60,29 @@
 .campo [aria-invalid="true"] + label { color: #b42318; }
 .error { margin-top: 6px; color: #b42318; font-size: .82rem; font-weight: 600; }
 .error:empty { display: none; }
+
+/* ---------- Cabecera según el ancho ---------- */
+.menu { display: none; }
+@media (max-width: 1279px) {
+  .estado { display: none; }
+  .cabecera { grid-template-columns: 1fr auto 1fr; }
+}
+@media (max-width: 1099px) {
+  .cabecera { grid-template-columns: auto auto 1fr; gap: 10px; padding-inline: 14px; }
+  .menu { display: grid; place-items: center; grid-column: 1; grid-row: 1; width: 44px; height: 44px; border: 0; background: none; cursor: pointer; }
+  .menu span, .menu span::before, .menu span::after { display: block; width: 22px; height: 2px; background: var(--tinta); }
+  .menu span { position: relative; }
+  .menu span::before, .menu span::after { content: ""; position: absolute; top: -7px; }
+  .menu span::after { top: 7px; }
+  .cabecera nav { display: contents; }
+  .cabecera .marca { grid-column: 2; grid-row: 1; font-size: 21px; }
+  .acciones { grid-column: 3; grid-row: 1; gap: 8px; }
+  .cabecera .enlace { display: none; position: absolute; left: 0; right: 0; padding: 16px 24px; background: var(--hielo); border-bottom: 1px solid var(--azul-200); }
+  .cabecera.abierta { background: var(--hielo); }
+  .cabecera.abierta .enlace { display: block; top: calc(76px + var(--orden) * 54px); }
+}
+@media (max-width: 420px) {
+  .cabecera .marca { font-size: 18px; }
+  .cabecera .pildora { gap: 0; padding: 4px; }
+  .cabecera .pildora > span:first-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}

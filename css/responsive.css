@@ -12,7 +12,7 @@
   html { scroll-behavior: auto; }
   .mundo .fija { height: auto; overflow: visible; }
   .mundo canvas { position: relative; height: 70svh; }
-  .paradas { position: static; width: auto; display: grid; gap: 40px; padding: 24px; }
+  .paradas { position: static; width: auto; height: auto; display: grid; gap: 40px; padding: 24px; }
   .parada, .parada.pasada { position: static; opacity: 1; transform: none; align-items: center; text-align: center; }
   .avance { display: none; }
 }
