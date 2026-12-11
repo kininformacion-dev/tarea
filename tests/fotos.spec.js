@@ -8,14 +8,16 @@ const irA = (page, p) => page.evaluate((v) => {
 const foto = '.parada >> nth=1 >> img';
 
 test('las fotos cargan y se acercan con el scroll', async ({ page }) => {
+  test.setTimeout(150000); // sin tarjeta gráfica, el barco 3D dibuja muy lento
+  const espera = { timeout: 60000 };
   await page.goto('/');
   const imagen = page.locator(foto);
   await irA(page, 1.05 / 7);
-  await expect.poll(() => imagen.evaluate((i) => i.naturalWidth)).toBeGreaterThan(0);
+  await expect.poll(() => imagen.evaluate((i) => i.naturalWidth), espera).toBeGreaterThan(0);
   const escala = () => imagen.evaluate((i) => new DOMMatrix(getComputedStyle(i).transform).a);
-  await expect.poll(escala).toBeLessThan(1.05);
+  await expect.poll(escala, espera).toBeLessThan(1.05);
   await irA(page, 1.95 / 7);
-  await expect.poll(escala, { timeout: 30000 }).toBeGreaterThan(1.1);
+  await expect.poll(escala, espera).toBeGreaterThan(1.1);
 });
 
 test('con movimiento reducido las fotos no se mueven', async ({ page }) => {
