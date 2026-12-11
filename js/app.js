@@ -11,6 +11,19 @@ const cabecera = $('.cabecera');
 const paradas = $$('.parada');
 const avance = $('.avance b');
 
+// ---------- Inclinación de las fotos con el cursor (valores de -1 a 1) ----------
+const escenario = $('.mundo .fija');
+if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  escenario.addEventListener('pointermove', (e) => {
+    escenario.style.setProperty('--ix', (e.clientX / innerWidth * 2 - 1).toFixed(3));
+    escenario.style.setProperty('--iy', (e.clientY / innerHeight * 2 - 1).toFixed(3));
+  });
+  escenario.addEventListener('pointerleave', () => {
+    escenario.style.removeProperty('--ix');
+    escenario.style.removeProperty('--iy');
+  });
+}
+
 // ---------- 3D (si el navegador no tiene WebGL, la página se lee igual) ----------
 let mar, globo;
 try {
@@ -50,6 +63,8 @@ function cuadro(ms) {
     globo?.pintar(tramo(p, .02, .96), t);
     const i = Math.min(paradas.length - 1, Math.floor(p * paradas.length));
     paradas.forEach((el, k) => {
+      // avance propio de cada parada: mueve y acerca su foto
+      el.style.setProperty('--v', limitar(p * paradas.length - k).toFixed(3));
       el.classList.toggle('activa', k === i);
       el.classList.toggle('pasada', k < i);
     });

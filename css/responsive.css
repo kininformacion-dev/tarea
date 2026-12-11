@@ -2,7 +2,7 @@
 @media (max-width: 800px) {
   .paradas { top: auto; bottom: 56px; left: 24px; right: 24px; width: auto; height: 42svh; }
   .parada { justify-content: flex-end; gap: 8px; text-align: center; align-items: center; }
-  .parada img { width: auto; height: 18svh; margin: 0; }
+  .parada .foto { width: min(100%, 29svh); margin: 0; }
   .tarjeta { grid-template-columns: 1fr; }
   .tarjeta form, .resumen { padding: 22px; }
 }
