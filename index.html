@@ -170,26 +170,32 @@
       </header>
       <div class="tarjeta">
         <form id="calculadora">
-          <label><span data-i18n="calc.producto">Producto</span>
-            <select name="producto">
+          <div class="campo lista">
+            <select name="producto" id="c-producto">
               <option value="cafe" data-i18n="producto.cafe">Café venezolano</option>
               <option value="cacao" data-i18n="cacao.titulo">Cacao</option>
               <option value="frutas" data-i18n="mango.titulo">Mango</option>
               <option value="ron" data-i18n="ron.titulo">Ron</option>
               <option value="artesania" data-i18n="artesania.titulo">Artesanía</option>
             </select>
-          </label>
-          <label><span data-i18n="calc.destino">País de destino</span>
-            <select name="destino">
+            <label for="c-producto" data-i18n="calc.producto">Producto</label>
+          </div>
+          <div class="campo lista">
+            <select name="destino" id="c-destino">
               <option value="china" data-i18n="pais.china">China</option>
               <option value="espana" data-i18n="pais.espana">España</option>
               <option value="paisesbajos" data-i18n="pais.paisesbajos">Países Bajos</option>
               <option value="eeuu" data-i18n="pais.eeuu">Estados Unidos</option>
             </select>
-          </label>
-          <label><span data-i18n="calc.peso">Peso estimado (kg)</span>
-            <input name="kilos" type="number" min="100" max="100000" step="100" value="19200" required aria-describedby="detalle">
-          </label>
+            <label for="c-destino" data-i18n="calc.destino">País de destino</label>
+          </div>
+          <div>
+            <div class="campo">
+              <input name="kilos" id="c-kilos" type="number" inputmode="numeric" min="100" max="100000" step="100" value="19200" placeholder=" " required aria-describedby="error-kilos">
+              <label for="c-kilos" data-i18n="calc.peso">Peso estimado (kg)</label>
+            </div>
+            <p class="error" id="error-kilos"></p>
+          </div>
           <fieldset>
             <legend data-i18n="calc.transporte">Tipo de transporte</legend>
             <label><input type="radio" name="transporte" value="mar" checked><span data-i18n="calc.mar">Marítimo</span></label>

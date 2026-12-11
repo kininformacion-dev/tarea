@@ -24,9 +24,12 @@ function calcular() {
   escribir('#llegada', aereo ? d.aeropuerto : d.puerto[idiomaActual]);
   escribir('#dias', en ? `${min} to ${max} days` : `${min} a ${max} días`);
 
-  if (!kilos.checkValidity()) {
+  const valido = kilos.checkValidity();
+  kilos.setAttribute('aria-invalid', String(!valido));
+  escribir('#error-kilos', valido ? '' : en ? 'Enter 100 to 100,000 kg, in steps of 100.' : 'Escribe entre 100 y 100.000 kg, de 100 en 100.');
+  if (!valido) {
     escribir('#total', 'USD ...');
-    escribir('#detalle', en ? 'From 100 to 100,000 kg, in steps of 100' : 'Entre 100 y 100.000 kg, de 100 en 100');
+    escribir('#detalle', '...');
     return;
   }
 
