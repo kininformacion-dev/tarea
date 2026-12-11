@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ruta Azul Export</title>
+  <meta name="description" content="Desde Venezuela hacia el mundo. Calcula, planifica y exporta tus productos.">
+  <meta name="keywords" content="exportación, Venezuela, café, cacao, China, transporte marítimo">
+  <meta name="theme-color" content="#0A1F44">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230A1F44'/%3E%3Cpath d='M5 14q5.5-5 11 0t11 0M5 22q5.5-5 11 0t11 0' fill='none' stroke='%235BAFF9' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..700&family=IBM+Plex+Mono&family=Inter:wght@900&display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/secciones.css">
+  <link rel="stylesheet" href="css/portada.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <!-- Three.js dibuja el barco y el globo en 3D -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js" defer></script>
+  <script src="js/idioma.js" defer></script>
+  <script src="js/calculadora.js" defer></script>
+  <script src="js/tierra.js" defer></script>
+  <script src="js/modelos.js" defer></script>
+  <script src="js/escenas.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/portada.js" defer></script>
+</head>
+<body>
+  <!-- Entrada: el nombre se dibuja sobre tinta y se abre hacia la página -->
+  <div class="entrada" aria-hidden="true">
+    <svg viewBox="0 0 1000 380">
+      <g class="en-trazo"><text x="500" y="190" textLength="940" lengthAdjust="spacingAndGlyphs">RUTA AZUL</text><text x="500" y="340" textLength="620" lengthAdjust="spacingAndGlyphs">EXPORT</text></g>
+      <g class="en-luz"><text x="500" y="190" textLength="940" lengthAdjust="spacingAndGlyphs">RUTA AZUL</text><text x="500" y="340" textLength="620" lengthAdjust="spacingAndGlyphs">EXPORT</text></g>
+    </svg>
+  </div>
+  <div class="cursor" aria-hidden="true"></div>
+
+  <header class="cabecera">
+    <p class="estado"><span class="punto" aria-hidden="true"></span><span data-i18n="nav.estado">Puerto Cabello</span> · <strong data-i18n="nav.detalle">Rumbo a Shanghái</strong></p>
+    <nav aria-label="Principal" data-i18n-aria="nav.rotulo">
+      <a class="enlace" href="#mundo" data-i18n="nav.ruta">Ruta</a>
+      <a class="marca" href="#inicio">Ruta Azul</a>
+      <a class="enlace" href="#calcular" data-i18n="nav.costos">Costos</a>
+    </nav>
+    <div class="acciones">
+      <button class="idioma" type="button" aria-label="Cambiar idioma a inglés" data-i18n-aria="idioma.cambiar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/>
+        </svg>
+        <span data-i18n="idioma.codigo">EN</span>
+      </button>
+      <a class="pildora" href="#calcular"><span data-i18n="nav.calcular">Calcular</span><span class="disco" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Portada editorial: nombre gigante, barco, productos y carta -->
+    <section class="portada" id="inicio">
+      <div class="fija">
+        <svg class="filtros" width="0" height="0" aria-hidden="true">
+          <filter id="contorno"><feMorphology in="SourceAlpha" operator="erode" radius="2" result="dentro"/><feComposite in="SourceGraphic" in2="dentro" operator="out"/></filter>
+        </svg>
+        <h1 class="oculto" data-i18n="portada.titulo">Desde Venezuela hacia el mundo</h1>
+
+        <div class="nombre solido" aria-hidden="true">
+          <svg class="linea-1" viewBox="0 0 1000 150"><text x="0" y="146" textLength="1000" lengthAdjust="spacingAndGlyphs">VENEZUELA</text></svg>
+          <svg class="linea-2" viewBox="0 0 1000 150"><text x="0" y="146" textLength="1000" lengthAdjust="spacingAndGlyphs" data-i18n="portada.nombre">AL MUNDO</text></svg>
+        </div>
+        <div class="nombre trazo" aria-hidden="true">
+          <svg class="linea-1" viewBox="0 0 1000 150"><text x="0" y="146" textLength="1000" lengthAdjust="spacingAndGlyphs">VENEZUELA</text></svg>
+          <svg class="linea-2" viewBox="0 0 1000 150"><text x="0" y="146" textLength="1000" lengthAdjust="spacingAndGlyphs" data-i18n="portada.nombre">AL MUNDO</text></svg>
+        </div>
+
+        <canvas id="lienzo-mar" role="img" aria-label="Barco visto de frente" data-i18n-aria="portada.barco"></canvas>
+        <img class="respaldo" src="assets/img/barco-frente.svg" alt="">
+        <div class="olas" aria-hidden="true"><i></i><i></i></div>
+
+        <div class="intro">
+          <p class="roles"><span data-i18n="cafe.titulo">Café</span><b aria-hidden="true">/</b><span data-i18n="cacao.titulo">Cacao</span><b aria-hidden="true">/</b><span data-i18n="ron.titulo">Ron</span></p>
+          <p class="lema" data-i18n-html="portada.lema">Calcula, planifica<br>y exporta.</p>
+          <hr>
+          <p class="descripcion" data-i18n="portada.descripcion">Desde Venezuela hacia el mundo: tus productos, con ruta, costos y tiempos claros.</p>
+        </div>
+
+        <aside class="estante" aria-label="Productos" data-i18n-aria="portada.productos">
+          <div class="libros">
+            <a class="libro activo" href="#calcular" data-producto="cafe">
+              <span class="tomo"><span class="lomo" aria-hidden="true"></span><span class="tapa"><img src="assets/img/cafe.webp" alt=""><strong data-i18n="cafe.titulo">Café</strong><small>Venezuela</small></span></span>
+            </a>
+            <a class="libro" href="#calcular" data-producto="cacao">
+              <span class="tomo"><span class="lomo" aria-hidden="true"></span><span class="tapa"><img src="assets/img/cacao.webp" alt=""><strong data-i18n="cacao.titulo">Cacao</strong><small>Venezuela</small></span></span>
+            </a>
+            <a class="libro" href="#calcular" data-producto="frutas">
+              <span class="tomo"><span class="lomo" aria-hidden="true"></span><span class="tapa"><img src="assets/img/frutas.webp" alt=""><strong data-i18n="mango.titulo">Mango</strong><small>Venezuela</small></span></span>
+            </a>
+            <a class="libro" href="#calcular" data-producto="ron">
+              <span class="tomo"><span class="lomo" aria-hidden="true"></span><span class="tapa"><img src="assets/img/ron.webp" alt=""><strong data-i18n="ron.titulo">Ron</strong><small>Venezuela</small></span></span>
+            </a>
+            <a class="libro" href="#calcular" data-producto="artesania">
+              <span class="tomo"><span class="lomo" aria-hidden="true"></span><span class="tapa"><img src="assets/img/artesania.webp" alt=""><strong data-i18n="artesania.titulo">Artesanía</strong><small>Venezuela</small></span></span>
+            </a>
+          </div>
+        </aside>
+
+        <section class="carta" aria-label="Carta de embarque" data-i18n-aria="carta.titulo">
+          <p class="oculto" data-i18n="carta.resumen">Café, cacao, mango, ron y artesanía viajan de Venezuela al mundo.</p>
+          <div aria-hidden="true">
+            <p class="carta-titulo" data-i18n="carta.titulo">Carta de embarque</p>
+            <span class="sello" data-i18n="carta.sello">Zarpa</span>
+            <p class="saludo" data-i18n="carta.saludo">Querido puerto:</p>
+            <p class="texto"><span id="escrito"></span><i></i></p>
+            <p class="contador" id="contador">01 / 03</p>
+          </div>
+        </section>
+
+        <div class="circulo"><p data-i18n-html="portada.circulo">Del puerto<br>al mundo.</p></div>
+      </div>
+    </section>
+
+    <!-- 2. El barco cruza el mundo mientras pasan los productos -->
+    <section class="mundo" id="mundo" aria-label="Ruta de Venezuela a China" data-i18n-aria="mundo.rotulo">
+      <div class="fija">
+        <canvas id="lienzo-mundo" role="img" aria-label="Globo terráqueo con un barco que viaja de Venezuela a China por el Canal de Panamá" data-i18n-aria="mundo.globo"></canvas>
+        <div class="paradas">
+          <article class="parada activa">
+            <h2 data-i18n="zarpa.titulo">Zarpa desde Puerto Cabello</h2>
+            <p data-i18n="zarpa.texto">Cinco productos venezolanos, una ruta por mar.</p>
+          </article>
+          <article class="parada">
+            <img src="assets/img/cafe.webp" alt="Granos de café tostados" data-i18n-alt="cafe.alt">
+            <h2 data-i18n="cafe.titulo">Café</h2>
+            <p data-i18n="cafe.texto">De la montaña a la taza.</p>
+          </article>
+          <article class="parada">
+            <img src="assets/img/cacao.webp" alt="Mazorcas de cacao" data-i18n-alt="cacao.alt">
+            <h2 data-i18n="cacao.titulo">Cacao</h2>
+            <p data-i18n="cacao.texto">Aroma fino que el chocolatero reconoce.</p>
+          </article>
+          <article class="parada">
+            <img src="assets/img/frutas.webp" alt="Mangos maduros" data-i18n-alt="mango.alt">
+            <h2 data-i18n="mango.titulo">Mango</h2>
+            <p data-i18n="mango.texto">Viaja en frío para llegar en su punto.</p>
+          </article>
+          <article class="parada">
+            <img src="assets/img/ron.webp" alt="Barriles de ron en una bodega" data-i18n-alt="ron.alt">
+            <h2 data-i18n="ron.titulo">Ron</h2>
+            <p data-i18n="ron.texto">Añejado en barrica, embalado en cajas.</p>
+          </article>
+          <article class="parada">
+            <img src="assets/img/artesania.webp" alt="Artesanías venezolanas: cuatros, maracas y cestas" data-i18n-alt="artesania.alt">
+            <h2 data-i18n="artesania.titulo">Artesanía</h2>
+            <p data-i18n="artesania.texto">Piezas únicas, protegidas una por una.</p>
+          </article>
+          <article class="parada">
+            <h2 data-i18n="llegada.titulo">Destino: Shanghái</h2>
+            <p data-i18n="llegada.texto">Por el Canal de Panamá y el océano Pacífico.</p>
+          </article>
+        </div>
+        <div class="avance" aria-hidden="true"><span>Venezuela</span><i><b></b></i><span data-i18n="pais.china">China</span></div>
+      </div>
+    </section>
+
+    <!-- 3. Calculadora: datos a la izquierda, resumen de la ruta a la derecha -->
+    <section class="calcular" id="calcular">
+      <header>
+        <h2 data-i18n="calc.titulo">Calcula tu exportación</h2>
+        <p data-i18n="calc.intro">Elige el producto, el destino y el peso. El costo se actualiza al instante.</p>
+      </header>
+      <div class="tarjeta">
+        <form id="calculadora">
+          <div class="campo lista">
+            <select name="producto" id="c-producto">
+              <option value="cafe" data-i18n="producto.cafe">Café venezolano</option>
+              <option value="cacao" data-i18n="cacao.titulo">Cacao</option>
+              <option value="frutas" data-i18n="mango.titulo">Mango</option>
+              <option value="ron" data-i18n="ron.titulo">Ron</option>
+              <option value="artesania" data-i18n="artesania.titulo">Artesanía</option>
+            </select>
+            <label for="c-producto" data-i18n="calc.producto">Producto</label>
+          </div>
+          <div class="campo lista">
+            <select name="destino" id="c-destino">
+              <option value="china" data-i18n="pais.china">China</option>
+              <option value="espana" data-i18n="pais.espana">España</option>
+              <option value="paisesbajos" data-i18n="pais.paisesbajos">Países Bajos</option>
+              <option value="eeuu" data-i18n="pais.eeuu">Estados Unidos</option>
+            </select>
+            <label for="c-destino" data-i18n="calc.destino">País de destino</label>
+          </div>
+          <div>
+            <div class="campo">
+              <input name="kilos" id="c-kilos" type="number" inputmode="numeric" min="100" max="100000" step="100" value="19200" placeholder=" " required aria-describedby="error-kilos">
+              <label for="c-kilos" data-i18n="calc.peso">Peso estimado (kg)</label>
+            </div>
+            <p class="error" id="error-kilos"></p>
+          </div>
+          <fieldset>
+            <legend data-i18n="calc.transporte">Tipo de transporte</legend>
+            <label><input type="radio" name="transporte" value="mar" checked><span data-i18n="calc.mar">Marítimo</span></label>
+            <label><input type="radio" name="transporte" value="aire"><span data-i18n="calc.aire">Aéreo</span></label>
+          </fieldset>
+        </form>
+        <div class="resumen" aria-live="polite">
+          <h3 data-i18n="res.titulo">Tu próxima ruta</h3>
+          <p class="trayecto">Venezuela <span aria-hidden="true">→</span> <span id="pais">China</span></p>
+          <dl>
+            <div><dt data-i18n="res.salida">Puerto de salida</dt><dd id="salida">Puerto Cabello</dd></div>
+            <div><dt data-i18n="res.llegada">Puerto de destino</dt><dd id="llegada">Shanghái</dd></div>
+            <div><dt data-i18n="res.volumen">Volumen</dt><dd id="detalle">1 contenedor de 20 pies</dd></div>
+            <div><dt data-i18n="res.tiempo">Tiempo en tránsito</dt><dd id="dias">35 a 45 días</dd></div>
+          </dl>
+          <p class="rotulo" data-i18n="res.costo">Costo estimado</p>
+          <output form="calculadora" id="total">USD 5.980</output>
+          <p class="aviso" data-i18n="res.aviso">Estimación académica. No es una cotización.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p data-i18n="pie.proyecto">Proyecto universitario sin fines comerciales. 3D con Three.js (MIT). Barco generado con Tripo. Mapa: Natural Earth.</p>
+    <p data-i18n="pie.fotos">Fotos de Wikimedia Commons: café, MarkSweep (dominio público); cacao, Sannidhishetty (CC BY-SA 4.0); mango, Ivar Leidus (CC BY-SA 4.0); ron, ironypoisoning (CC BY-SA 2.0); artesanía, Wilfredo Rodríguez (CC0).</p>
+  </footer>
+</body>
+</html>

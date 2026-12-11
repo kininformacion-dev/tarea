@@ -1,0 +1,54 @@
+/* Portada, mundo, calculadora y pie */
+/* Cada sección alta tiene una caja .fija que se queda en pantalla mientras se hace scroll */
+.fija { position: relative; height: 100svh; min-height: 540px; overflow: hidden; }
+.anima .fija { position: sticky; top: 0; }
+.anima .portada { height: 320vh; }
+.anima .mundo { height: 700vh; }
+
+/* ---------- 2. Mundo ---------- */
+.mundo { background: var(--noche); color: #fff; }
+.mundo canvas { position: absolute; inset: 0; }
+.paradas { position: absolute; top: 0; bottom: 0; right: 6vw; width: min(36vw, 460px); }
+.parada {
+  position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 14px;
+  opacity: 0; transform: translateX(60px); transition: opacity 320ms ease, transform 420ms var(--suave);
+}
+.parada.pasada { transform: translateX(-40px); }
+.parada.activa { opacity: 1; transform: none; }
+.parada img { width: min(100%, 36svh); aspect-ratio: 4 / 3; object-fit: cover; border-radius: 20px; margin-bottom: 10px; }
+.parada h2 { font-size: clamp(1.9rem, 4vw, 3.6rem); }
+.parada p { color: var(--azul-200); font-size: 1.1rem; }
+.avance { position: absolute; left: 24px; right: 24px; bottom: 24px; display: flex; align-items: center; gap: 12px; font-size: .85rem; font-weight: 600; }
+.avance i { flex: 1; height: 2px; background: rgb(255 255 255 / .22); }
+.avance b { display: block; height: 100%; background: #fff; transform-origin: left; transform: scaleX(0); }
+
+/* ---------- 3. Calculadora ---------- */
+.calcular { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 32px; padding: 104px 20px 56px; }
+.calcular header { text-align: center; }
+.calcular h2 { font-size: clamp(2rem, 5.4vw, 4.4rem); color: var(--acento); }
+.calcular header p { margin-top: 10px; color: var(--azul-700); }
+.tarjeta { display: grid; grid-template-columns: 1.1fr 1fr; width: min(100%, 940px); background: #fff; border: 1px solid var(--azul-200); border-radius: 6px; overflow: hidden; box-shadow: 0 24px 48px -32px rgb(10 31 68 / .45); }
+.tarjeta form { display: grid; align-content: center; gap: 18px; padding: 32px; }
+fieldset { border: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+legend { margin-bottom: 8px; font-size: .85rem; font-weight: 600; }
+fieldset label { position: relative; }
+fieldset input { position: absolute; opacity: 0; }
+fieldset span { display: block; padding: 13px; text-align: center; border: 1px solid var(--azul-200); border-radius: 10px; cursor: pointer; font-size: .95rem; }
+fieldset input:checked + span { background: var(--azul-900); border-color: var(--azul-900); color: #fff; }
+fieldset input:focus-visible + span { outline: 3px solid var(--azul-500); outline-offset: 2px; }
+
+.resumen { padding: 32px; background: var(--azul-900); color: #fff; }
+.resumen h3 { font-size: .95rem; font-weight: 600; color: var(--azul-200); }
+.trayecto { margin-top: 4px; font-size: 1.6rem; font-weight: 700; }
+.resumen dl { margin: 20px 0; }
+.resumen dl div { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid rgb(185 222 255 / .2); font-size: .92rem; }
+.resumen dt { color: var(--azul-200); }
+.resumen dd { text-align: right; font-weight: 600; }
+.rotulo { font-size: .85rem; color: var(--azul-200); }
+output { display: block; font-size: clamp(2.2rem, 4.5vw, 3.2rem); font-variant-numeric: tabular-nums; }
+.aviso { margin-top: 8px; font-size: .8rem; color: var(--azul-200); }
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+footer { padding: 32px 20px; background: var(--azul-900); color: var(--azul-200); font-size: .8rem; text-align: center; }
+footer p + p { margin: 8px auto 0; max-width: 80ch; }
+
