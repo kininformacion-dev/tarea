@@ -56,5 +56,4 @@ formulario.addEventListener('input', calcular);
 formulario.addEventListener('submit', (e) => e.preventDefault());
 document.addEventListener('cambio-idioma', calcular);
 
-// idioma.js ya se cargó: aplicar el idioma guardado también escribe la calculadora
-aplicarIdioma(idiomaActual);
+calcular();
