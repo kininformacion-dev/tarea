@@ -49,3 +49,7 @@ output { display: block; font-size: clamp(2.2rem, 4.5vw, 3.2rem); font-variant-n
 .aviso { margin-top: 8px; font-size: .8rem; color: var(--azul-200); }
 
 
+
+.solicitar { display: block; margin-top: 18px; padding: 14px; border-radius: 12px; background: var(--acento); color: #fff; text-align: center; text-decoration: none; font-weight: 700; transition: background-color 160ms ease, transform 140ms var(--suave); }
+.solicitar:hover { background: #0c5cb5; }
+.solicitar:active { transform: scale(.98); }
