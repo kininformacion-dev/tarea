@@ -155,7 +155,7 @@ const TEXTOS = {
     'res.costo': 'Costo estimado',
     'res.aviso': 'Estimación académica. No es una cotización.',
     'pie.proyecto': 'Proyecto universitario sin fines comerciales. 3D con Three.js (MIT). Barco generado con Tripo. Mapa: Natural Earth.',
-    'pie.fotos': 'Fotos de Wikimedia Commons: café, MarkSweep (dominio público); cacao, Sannidhishetty (CC BY-SA 4.0); mango, Ivar Leidus (CC BY-SA 4.0); ron, ironypoisoning (CC BY-SA 2.0); artesanía, Wilfredo Rodríguez (CC0).',
+    'pie.fotos': 'Fotos de Wikimedia Commons, recortadas y con ajuste de color: café, MarkSweep (dominio público); cacao, Sannidhishetty (CC BY-SA 4.0); mango, Ivar Leidus (CC BY-SA 4.0); ron, ironypoisoning (CC BY-SA 2.0); artesanía, Wilfredo Rodríguez (CC0).',
   },
   en: {
     'form.elige': "Choose one",
@@ -310,7 +310,7 @@ const TEXTOS = {
     'res.costo': 'Estimated cost',
     'res.aviso': 'Academic estimate. Not a quotation.',
     'pie.proyecto': 'Non-commercial university project. 3D with Three.js (MIT). Ship generated with Tripo. Map: Natural Earth.',
-    'pie.fotos': 'Photos from Wikimedia Commons: coffee, MarkSweep (public domain); cacao, Sannidhishetty (CC BY-SA 4.0); mango, Ivar Leidus (CC BY-SA 4.0); rum, ironypoisoning (CC BY-SA 2.0); crafts, Wilfredo Rodríguez (CC0).',
+    'pie.fotos': 'Photos from Wikimedia Commons, cropped and colour-adjusted: coffee, MarkSweep (public domain); cacao, Sannidhishetty (CC BY-SA 4.0); mango, Ivar Leidus (CC BY-SA 4.0); rum, ironypoisoning (CC BY-SA 2.0); crafts, Wilfredo Rodríguez (CC0).',
   },
 };
 

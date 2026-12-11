@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="css/secciones.css">
   <link rel="stylesheet" href="css/portada.css">
   <link rel="stylesheet" href="css/multimedia.css">
+  <link rel="stylesheet" href="css/movimiento.css">
   <link rel="stylesheet" href="css/responsive.css">
   <!-- Three.js dibuja el barco y el globo en 3D -->
   <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js" defer></script>
@@ -92,19 +93,19 @@
         <aside class="estante" aria-label="Productos" data-i18n-aria="portada.productos">
           <div class="libros">
             <a class="libro activo" href="#calcular" data-producto="cafe">
-              <span class="tomo"><span class="lomo" aria-hidden="true"></span><span class="tapa"><img src="assets/img/cafe.webp" width="1200" height="900" loading="lazy" decoding="async" alt=""><strong data-i18n="cafe.titulo">Café</strong><small>Venezuela</small></span></span>
+              <span class="tomo"><span class="lomo" aria-hidden="true"></span><span class="tapa"><img src="assets/img/cafe.webp" width="800" height="600" loading="lazy" decoding="async" alt=""><strong data-i18n="cafe.titulo">Café</strong><small>Venezuela</small></span></span>
             </a>
             <a class="libro" href="#calcular" data-producto="cacao">
-              <span class="tomo"><span class="lomo" aria-hidden="true"></span><span class="tapa"><img src="assets/img/cacao.webp" width="800" height="602" loading="lazy" decoding="async" alt=""><strong data-i18n="cacao.titulo">Cacao</strong><small>Venezuela</small></span></span>
+              <span class="tomo"><span class="lomo" aria-hidden="true"></span><span class="tapa"><img src="assets/img/cacao.webp" width="800" height="600" loading="lazy" decoding="async" alt=""><strong data-i18n="cacao.titulo">Cacao</strong><small>Venezuela</small></span></span>
             </a>
             <a class="libro" href="#calcular" data-producto="frutas">
-              <span class="tomo"><span class="lomo" aria-hidden="true"></span><span class="tapa"><img src="assets/img/frutas.webp" width="800" height="533" loading="lazy" decoding="async" alt=""><strong data-i18n="mango.titulo">Mango</strong><small>Venezuela</small></span></span>
+              <span class="tomo"><span class="lomo" aria-hidden="true"></span><span class="tapa"><img src="assets/img/frutas.webp" width="800" height="600" loading="lazy" decoding="async" alt=""><strong data-i18n="mango.titulo">Mango</strong><small>Venezuela</small></span></span>
             </a>
             <a class="libro" href="#calcular" data-producto="ron">
-              <span class="tomo"><span class="lomo" aria-hidden="true"></span><span class="tapa"><img src="assets/img/ron.webp" width="800" height="533" loading="lazy" decoding="async" alt=""><strong data-i18n="ron.titulo">Ron</strong><small>Venezuela</small></span></span>
+              <span class="tomo"><span class="lomo" aria-hidden="true"></span><span class="tapa"><img src="assets/img/ron.webp" width="800" height="600" loading="lazy" decoding="async" alt=""><strong data-i18n="ron.titulo">Ron</strong><small>Venezuela</small></span></span>
             </a>
             <a class="libro" href="#calcular" data-producto="artesania">
-              <span class="tomo"><span class="lomo" aria-hidden="true"></span><span class="tapa"><img src="assets/img/artesania.webp" width="800" height="520" loading="lazy" decoding="async" alt=""><strong data-i18n="artesania.titulo">Artesanía</strong><small>Venezuela</small></span></span>
+              <span class="tomo"><span class="lomo" aria-hidden="true"></span><span class="tapa"><img src="assets/img/artesania.webp" width="800" height="600" loading="lazy" decoding="async" alt=""><strong data-i18n="artesania.titulo">Artesanía</strong><small>Venezuela</small></span></span>
             </a>
           </div>
         </aside>
@@ -140,27 +141,27 @@
             <p data-i18n="zarpa.texto">Cinco productos venezolanos, una ruta por mar.</p>
           </article>
           <article class="parada">
-            <img src="assets/img/cafe.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Granos de café tostados" data-i18n-alt="cafe.alt">
+            <figure class="foto"><img src="assets/img/cafe.webp" srcset="assets/img/cafe.webp 800w, assets/img/cafe-1600.webp 1600w" sizes="(max-width: 800px) 320px, 480px" width="800" height="600" loading="lazy" decoding="async" alt="Granos de café tostados" data-i18n-alt="cafe.alt"></figure>
             <h2 data-i18n="cafe.titulo">Café</h2>
             <p data-i18n="cafe.texto">De la montaña a la taza.</p>
           </article>
           <article class="parada">
-            <img src="assets/img/cacao.webp" width="800" height="602" loading="lazy" decoding="async" alt="Mazorcas de cacao" data-i18n-alt="cacao.alt">
+            <figure class="foto"><img src="assets/img/cacao.webp" srcset="assets/img/cacao.webp 800w, assets/img/cacao-1600.webp 1600w" sizes="(max-width: 800px) 320px, 480px" width="800" height="600" loading="lazy" decoding="async" alt="Mazorcas de cacao" data-i18n-alt="cacao.alt"></figure>
             <h2 data-i18n="cacao.titulo">Cacao</h2>
             <p data-i18n="cacao.texto">Aroma fino que el chocolatero reconoce.</p>
           </article>
           <article class="parada">
-            <img src="assets/img/frutas.webp" width="800" height="533" loading="lazy" decoding="async" alt="Mangos maduros" data-i18n-alt="mango.alt">
+            <figure class="foto"><img src="assets/img/frutas.webp" srcset="assets/img/frutas.webp 800w, assets/img/frutas-1600.webp 1600w" sizes="(max-width: 800px) 320px, 480px" width="800" height="600" loading="lazy" decoding="async" alt="Mangos maduros" data-i18n-alt="mango.alt"></figure>
             <h2 data-i18n="mango.titulo">Mango</h2>
             <p data-i18n="mango.texto">Viaja en frío para llegar en su punto.</p>
           </article>
           <article class="parada">
-            <img src="assets/img/ron.webp" width="800" height="533" loading="lazy" decoding="async" alt="Barriles de ron en una bodega" data-i18n-alt="ron.alt">
+            <figure class="foto"><img src="assets/img/ron.webp" srcset="assets/img/ron.webp 800w, assets/img/ron-1600.webp 1600w" sizes="(max-width: 800px) 320px, 480px" width="800" height="600" loading="lazy" decoding="async" alt="Barriles de ron en una bodega" data-i18n-alt="ron.alt"></figure>
             <h2 data-i18n="ron.titulo">Ron</h2>
             <p data-i18n="ron.texto">Añejado en barrica, embalado en cajas.</p>
           </article>
           <article class="parada">
-            <img src="assets/img/artesania.webp" width="800" height="520" loading="lazy" decoding="async" alt="Artesanías venezolanas: cuatros, maracas y cestas" data-i18n-alt="artesania.alt">
+            <figure class="foto"><img src="assets/img/artesania.webp" srcset="assets/img/artesania.webp 800w, assets/img/artesania-1600.webp 1600w" sizes="(max-width: 800px) 320px, 480px" width="800" height="600" loading="lazy" decoding="async" alt="Artesanías venezolanas: cuatros, maracas y cestas" data-i18n-alt="artesania.alt"></figure>
             <h2 data-i18n="artesania.titulo">Artesanía</h2>
             <p data-i18n="artesania.texto">Piezas únicas, protegidas una por una.</p>
           </article>
@@ -285,7 +286,7 @@
       </nav>
     </div>
     <p data-i18n="pie.proyecto">Proyecto universitario sin fines comerciales. 3D con Three.js (MIT). Barco generado con Tripo. Mapa: Natural Earth.</p>
-    <p data-i18n="pie.fotos">Fotos de Wikimedia Commons: café, MarkSweep (dominio público); cacao, Sannidhishetty (CC BY-SA 4.0); mango, Ivar Leidus (CC BY-SA 4.0); ron, ironypoisoning (CC BY-SA 2.0); artesanía, Wilfredo Rodríguez (CC0).</p>
+    <p data-i18n="pie.fotos">Fotos de Wikimedia Commons, recortadas y con ajuste de color: café, MarkSweep (dominio público); cacao, Sannidhishetty (CC BY-SA 4.0); mango, Ivar Leidus (CC BY-SA 4.0); ron, ironypoisoning (CC BY-SA 2.0); artesanía, Wilfredo Rodríguez (CC0).</p>
   </footer>
 </body>
 </html>

@@ -48,7 +48,7 @@ git push -u origin --all
 | Archivo | Qué hace |
 |---|---|
 | `index.html` | Estructura: `header`, `nav`, `main`, `section`, `article`, `footer` |
-| `css/` | `base`, `componentes`, `portada`, `multimedia`, `secciones` y `responsive` |
+| `css/` | `base`, `componentes`, `portada`, `multimedia`, `movimiento`, `secciones` y `responsive` |
 | `js/idioma.js` | Textos en español e inglés |
 | `js/calculadora.js` | Costo estimado de ejemplo |
 | `js/app.js` | Animaciones con el scroll |

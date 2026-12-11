@@ -1,0 +1,35 @@
+/* ===== Movimiento de las fotos =====
+   .foto es el marco (recorta); la imagen de dentro es la que se mueve.
+   --v va de 0 a 1 según el scroll de cada parada (lo escribe app.js).
+   Solo se animan transform: lo hace la tarjeta gráfica y no recalcula la página. */
+.foto { position: relative; width: min(100%, 52svh); aspect-ratio: 4 / 3; margin-bottom: 10px; overflow: hidden; border-radius: 20px; background: var(--azul-900); box-shadow: 0 30px 60px -30px rgb(0 0 0 / .8); }
+.foto img { position: absolute; left: 0; top: -6%; width: 100%; height: 112%; object-fit: cover; }
+
+.mundo { --zoom: .15; --paneo: 5%; }
+.anima .foto img {
+  transform: translate3d(0, calc((.5 - var(--v, .5)) * 2 * var(--paneo)), 0) scale(calc(1 + var(--v, 0) * var(--zoom)));
+  transition: transform 180ms linear;
+}
+.anima .parada.activa .foto img { will-change: transform; }
+
+/* Escritorio con ratón: el marco se inclina hacia el cursor */
+@media (hover: hover) and (pointer: fine) {
+  .anima .foto { transform: perspective(900px) rotateX(calc(var(--iy, 0) * -5deg)) rotateY(calc(var(--ix, 0) * 7deg)); transition: transform 300ms var(--suave); }
+}
+
+/* Portadas del carrusel: acercamiento lento mientras están a la vista */
+.libro.activo .tapa img, .libro.saliendo .tapa img { animation: acercar 6s ease-out both; }
+@keyframes acercar { from { transform: scale(1); } to { transform: scale(1.14) translate3d(-2%, -2%, 0); } }
+
+/* Móvil: la mitad de intensidad */
+@media (max-width: 800px) {
+  .mundo { --zoom: .075; --paneo: 2.5%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .foto img { top: 0; height: 100%; }
+  .libro .tapa img { animation: none !important; }
+}
+
+/* el texto va por encima de la sombra de la foto */
+.parada h2, .parada p { position: relative; }
