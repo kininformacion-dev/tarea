@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Documentos y destinos · Ruta Azul Export</title>
+  <meta name="description" content="Documentos para exportar desde Venezuela, destinos, ventajas y ficha de Puerto Cabello.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..700&family=Inter:wght@900&display=swap">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/componentes.css">
+  <link rel="stylesheet" href="../css/paginas.css">
+  <script src="../js/idioma.js" defer></script>
+  <script src="../js/interfaz.js" defer></script>
+</head>
+<body class="interior" data-titulo="docs.titulo">
+  <header class="cabecera solida">
+    <button class="menu" type="button" aria-expanded="false" aria-controls="navegacion" aria-label="Menú" data-i18n-aria="nav.menu"><span></span></button>
+    <nav id="navegacion" aria-label="Principal" data-i18n-aria="nav.rotulo">
+      <a class="enlace" href="../index.html#mundo" data-i18n="nav.ruta">Ruta</a>
+      <a class="enlace" href="../index.html#proceso" data-i18n="nav.proceso">Proceso</a>
+      <a class="marca" href="../index.html">Ruta Azul</a>
+      <a class="enlace" href="documentos.html" data-i18n="nav.docs">Documentos</a>
+      <a class="enlace" href="../index.html#calcular" data-i18n="nav.costos">Costos</a>
+    </nav>
+    <div class="acciones">
+      <button class="idioma" type="button" aria-label="Cambiar idioma a inglés" data-i18n-aria="idioma.cambiar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/>
+        </svg>
+        <span data-i18n="idioma.codigo">EN</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <header class="titular">
+      <h1 data-i18n="docs.titulo">Documentos y destinos</h1>
+      <p data-i18n="docs.intro">Lo que conviene tener listo antes de que la carga llegue al puerto.</p>
+    </header>
+
+    <section class="bloque" id="lista">
+      <h2 data-i18n="docs.necesarios">Documentos necesarios</h2>
+      <div class="acordeon">
+        <details open>
+          <summary data-i18n="doc.factura">Factura comercial</summary>
+          <p data-i18n="doc.factura.texto">Detalla vendedor, comprador, mercancía, valor y condición de venta (Incoterm).</p>
+        </details>
+        <details>
+          <summary data-i18n="doc.origen">Certificado de origen</summary>
+          <p data-i18n="doc.origen.texto">Acredita que el producto es venezolano. Lo emite la entidad autorizada.</p>
+        </details>
+        <details>
+          <summary data-i18n="doc.empaque">Lista de empaque</summary>
+          <p data-i18n="doc.empaque.texto">Indica cuántos bultos hay, su peso, medidas y contenido.</p>
+        </details>
+        <details>
+          <summary data-i18n="doc.transporte">Documento de transporte</summary>
+          <p data-i18n="doc.transporte.texto">Conocimiento de embarque (mar) o guía aérea. Prueba el contrato de transporte.</p>
+        </details>
+        <details>
+          <summary data-i18n="doc.aduana">Declaración aduanera</summary>
+          <p data-i18n="doc.aduana.texto">Declara ante la aduana lo que sale del país y su clasificación arancelaria.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="bloque" id="puerto">
+      <h2 data-i18n="docs.puerto">Puerto de salida</h2>
+      <iframe src="puerto.html" title="Ficha de Puerto Cabello" loading="lazy"></iframe>
+    </section>
+
+    <section class="bloque" id="destinos">
+      <h2 data-i18n="docs.destinos">Destinos</h2>
+      <div>
+        <div class="tabla" tabindex="0">
+          <table>
+            <thead><tr><th scope="col" data-i18n="tabla.pais">País</th><th scope="col" data-i18n="tabla.puerto">Puerto</th><th scope="col" data-i18n="tabla.aeropuerto">Aeropuerto</th><th scope="col" data-i18n="tabla.mar">Por mar</th><th scope="col" data-i18n="tabla.flete">Flete de ejemplo</th></tr></thead>
+            <tbody>
+            <tr><th scope="row" data-i18n="pais.china">China</th><td><span data-i18n="tabla.puerto.china">Shanghái</span></td><td>Pudong (PVG)</td><td><span data-i18n="tabla.dias.china">35 a 45 días</span></td><td>USD 4.200</td></tr>
+            <tr><th scope="row" data-i18n="pais.espana">España</th><td><span data-i18n="tabla.puerto.espana">Valencia</span></td><td>Madrid (MAD)</td><td><span data-i18n="tabla.dias.espana">15 a 22 días</span></td><td>USD 2.600</td></tr>
+            <tr><th scope="row" data-i18n="pais.paisesbajos">Países Bajos</th><td><span data-i18n="tabla.puerto.paisesbajos">Róterdam</span></td><td>Amsterdam (AMS)</td><td><span data-i18n="tabla.dias.paisesbajos">15 a 20 días</span></td><td>USD 2.700</td></tr>
+            <tr><th scope="row" data-i18n="pais.eeuu">Estados Unidos</th><td><span data-i18n="tabla.puerto.eeuu">Miami</span></td><td>Miami (MIA)</td><td><span data-i18n="tabla.dias.eeuu">7 a 12 días</span></td><td>USD 1.900</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="nota" data-i18n="docs.china">Para varios alimentos, China pide registrar al productor ante su aduana (GACC). Confirma los requisitos vigentes.</p>
+      </div>
+    </section>
+
+    <section class="bloque" id="ventajas">
+      <h2 data-i18n="docs.ventajas">Ventajas de exportar</h2>
+      <ul class="ventajas">
+        <li><h3 data-i18n="ven.origen">Productos con identidad</h3><p data-i18n="ven.origen.texto">El café y el cacao venezolanos se reconocen por su origen.</p></li>
+        <li><h3 data-i18n="ven.caribe">Salida al Caribe</h3><p data-i18n="ven.caribe.texto">Puertos abiertos hacia América, Europa y el Pacífico vía Panamá.</p></li>
+        <li><h3 data-i18n="ven.mercados">Más mercados</h3><p data-i18n="ven.mercados.texto">Vender fuera reduce la dependencia de un solo comprador.</p></li>
+        <li><h3 data-i18n="ven.plan">Planificar antes</h3><p data-i18n="ven.plan.texto">Conocer costos y documentos evita sorpresas en el puerto.</p></li>
+      </ul>
+    </section>
+
+    <p class="nota final"><span data-i18n="docs.nota">Información orientativa para un trabajo académico. Verifica cada requisito en la institución correspondiente.</span></p>
+  </main>
+
+  <footer>
+    <div class="pie-columnas">
+      <nav aria-label="Secciones" data-i18n-aria="pie.secciones">
+        <h2 data-i18n="pie.secciones">Secciones</h2>
+        <ul>
+          <li><a href="../index.html#mundo" data-i18n="nav.ruta">Ruta</a></li>
+          <li><a href="../index.html#proceso" data-i18n="nav.proceso">Proceso</a></li>
+          <li><a href="../index.html#calcular" data-i18n="nav.costos">Costos</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Páginas" data-i18n-aria="pie.paginas">
+        <h2 data-i18n="pie.paginas">Páginas</h2>
+        <ul>
+          <li><a href="documentos.html" data-i18n="nav.docs">Documentos</a></li>
+          <li><a href="aviso.html"><span data-i18n="pie.aviso">Aviso académico</span></a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Instituciones" data-i18n-aria="pie.instituciones">
+        <h2 data-i18n="pie.instituciones">Instituciones</h2>
+        <ul>
+          <li><a href="https://www.seniat.gob.ve" target="_blank" rel="noopener">SENIAT</a></li>
+          <li><a href="https://www.insai.gob.ve" target="_blank" rel="noopener">INSAI</a></li>
+          <li><a href="https://www.bolipuertos.gob.ve" target="_blank" rel="noopener">Bolipuertos</a></li>
+          <li><a href="http://english.customs.gov.cn" target="_blank" rel="noopener">GACC (China)</a></li>
+          <li><a href="https://www.wcoomd.org" target="_blank" rel="noopener">WCO</a></li>
+          <li><a href="https://www.wto.org" target="_blank" rel="noopener">WTO</a></li>
+        </ul>
+      </nav>
+    </div>
+    <p data-i18n="pie.proyecto">Proyecto universitario sin fines comerciales. 3D con Three.js (MIT). Barco generado con Tripo. Mapa: Natural Earth.</p>
+    <p data-i18n="pie.fotos">Fotos de Wikimedia Commons: café, MarkSweep (dominio público); cacao, Sannidhishetty (CC BY-SA 4.0); mango, Ivar Leidus (CC BY-SA 4.0); ron, ironypoisoning (CC BY-SA 2.0); artesanía, Wilfredo Rodríguez (CC0).</p>
+  </footer>
+</body>
+</html>

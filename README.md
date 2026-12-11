@@ -23,7 +23,7 @@ Necesita internet para la tipografía y Three.js.
 | `main` | Entregas aprobadas |
 | `act-1-estructura` | HTML5 semántico, metadatos, página inicial, barco 3D y cambio de idioma |
 | `act-2-estilos-multimedia` | Tipografías, banda animada con CSS, listas, divisores, imágenes optimizadas y diseño responsive |
-| `act-3-navegacion` | Pendiente |
+| `act-3-navegacion` | Anclas internas, páginas locales, enlaces institucionales e `iframe` |
 | `act-4-formulario` | Pendiente |
 
 ## Archivos
@@ -39,6 +39,7 @@ Necesita internet para la tipografía y Three.js.
 | `js/portada.js` | Entrada, cursor, carrusel de productos y carta |
 | `js/escenas.js`, `js/modelos.js` | Mar, globo y barco en 3D |
 | `js/tierra.js` | Puntos de los continentes |
+| `paginas/` | Documentos y destinos, ficha del puerto (en `iframe`) y aviso académico |
 | `tests/` | Pruebas con Playwright (`npx playwright test`) |
 
 ## Créditos

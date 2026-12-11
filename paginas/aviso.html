@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aviso académico · Ruta Azul Export</title>
+  <meta name="description" content="Aviso académico del proyecto Ruta Azul Export.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..700&family=Inter:wght@900&display=swap">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/componentes.css">
+  <link rel="stylesheet" href="../css/paginas.css">
+  <script src="../js/idioma.js" defer></script>
+  <script src="../js/interfaz.js" defer></script>
+</head>
+<body class="interior" data-titulo="aviso.titulo">
+  <header class="cabecera solida">
+    <button class="menu" type="button" aria-expanded="false" aria-controls="navegacion" aria-label="Menú" data-i18n-aria="nav.menu"><span></span></button>
+    <nav id="navegacion" aria-label="Principal" data-i18n-aria="nav.rotulo">
+      <a class="enlace" href="../index.html#mundo" data-i18n="nav.ruta">Ruta</a>
+      <a class="enlace" href="../index.html#proceso" data-i18n="nav.proceso">Proceso</a>
+      <a class="marca" href="../index.html">Ruta Azul</a>
+      <a class="enlace" href="documentos.html" data-i18n="nav.docs">Documentos</a>
+      <a class="enlace" href="../index.html#calcular" data-i18n="nav.costos">Costos</a>
+    </nav>
+    <div class="acciones">
+      <button class="idioma" type="button" aria-label="Cambiar idioma a inglés" data-i18n-aria="idioma.cambiar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/>
+        </svg>
+        <span data-i18n="idioma.codigo">EN</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <header class="titular">
+      <h1 data-i18n="aviso.titulo">Aviso académico</h1>
+      <p data-i18n="aviso.1">Ruta Azul Export es un proyecto universitario de HTML5 y CSS3. No es una empresa ni presta servicios.</p>
+    </header>
+    <section class="bloque">
+      <h2 data-i18n="aviso.cifras">Sobre las cifras</h2>
+      <ul class="simple">
+        <li data-i18n="aviso.a">Los costos y tiempos son ejemplos, no cotizaciones.</li>
+        <li data-i18n="aviso.b">No hay base de datos: lo que escribes no se envía ni se guarda.</li>
+        <li data-i18n="aviso.c">Los enlaces institucionales llevan a sitios externos.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <div class="pie-columnas">
+      <nav aria-label="Secciones" data-i18n-aria="pie.secciones">
+        <h2 data-i18n="pie.secciones">Secciones</h2>
+        <ul>
+          <li><a href="../index.html#mundo" data-i18n="nav.ruta">Ruta</a></li>
+          <li><a href="../index.html#proceso" data-i18n="nav.proceso">Proceso</a></li>
+          <li><a href="../index.html#calcular" data-i18n="nav.costos">Costos</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Páginas" data-i18n-aria="pie.paginas">
+        <h2 data-i18n="pie.paginas">Páginas</h2>
+        <ul>
+          <li><a href="documentos.html" data-i18n="nav.docs">Documentos</a></li>
+          <li><a href="aviso.html"><span data-i18n="pie.aviso">Aviso académico</span></a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Instituciones" data-i18n-aria="pie.instituciones">
+        <h2 data-i18n="pie.instituciones">Instituciones</h2>
+        <ul>
+          <li><a href="https://www.seniat.gob.ve" target="_blank" rel="noopener">SENIAT</a></li>
+          <li><a href="https://www.insai.gob.ve" target="_blank" rel="noopener">INSAI</a></li>
+          <li><a href="https://www.bolipuertos.gob.ve" target="_blank" rel="noopener">Bolipuertos</a></li>
+          <li><a href="http://english.customs.gov.cn" target="_blank" rel="noopener">GACC (China)</a></li>
+          <li><a href="https://www.wcoomd.org" target="_blank" rel="noopener">WCO</a></li>
+          <li><a href="https://www.wto.org" target="_blank" rel="noopener">WTO</a></li>
+        </ul>
+      </nav>
+    </div>
+    <p data-i18n="pie.proyecto">Proyecto universitario sin fines comerciales. 3D con Three.js (MIT). Barco generado con Tripo. Mapa: Natural Earth.</p>
+    <p data-i18n="pie.fotos">Fotos de Wikimedia Commons: café, MarkSweep (dominio público); cacao, Sannidhishetty (CC BY-SA 4.0); mango, Ivar Leidus (CC BY-SA 4.0); ron, ironypoisoning (CC BY-SA 2.0); artesanía, Wilfredo Rodríguez (CC0).</p>
+  </footer>
+</body>
+</html>
