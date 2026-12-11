@@ -1,0 +1,20 @@
+/* Colores, tipografía y reglas generales */
+:root {
+  --noche: #05080f;
+  --azul-900: #0A1F44;
+  --azul-700: #0D3E7C;
+  --azul-500: #1579E6;
+  --azul-200: #B9DEFF;
+  --hielo: #EAF6FF;
+  --suave: cubic-bezier(.23, 1, .32, 1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: "Plus Jakarta Sans", system-ui, sans-serif; background: var(--hielo); color: var(--azul-900); line-height: 1.5; }
+img { display: block; max-width: 100%; }
+canvas { display: block; width: 100%; height: 100%; }
+h1, h2, .circulo p, output { font-weight: 800; line-height: 1.08; letter-spacing: -.02em; text-wrap: balance; }
+button, input, select { font: inherit; }
+:focus-visible { outline: 3px solid var(--azul-500); outline-offset: 3px; }
+

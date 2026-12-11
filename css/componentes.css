@@ -1,0 +1,16 @@
+/* Piezas que se repiten: cabecera, botones e idioma */
+/* ---------- Cabecera ---------- */
+.cabecera {
+  position: fixed; inset: 16px 16px auto; z-index: 10;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 8px 8px 8px 20px; border-radius: 99px; background: rgb(255 255 255 / .92);
+}
+.cabecera a { color: var(--azul-900); text-decoration: none; font-weight: 600; font-size: .95rem; }
+.cabecera .marca { font-weight: 800; }
+.cabecera nav { display: flex; align-items: center; gap: 20px; }
+.cabecera .boton { background: var(--azul-900); color: #fff; padding: 10px 20px; border-radius: 99px; transition: transform 140ms var(--suave); }
+.cabecera .boton:active { transform: scale(.97); }
+
+.cabecera .idioma { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border: 1px solid var(--azul-200); border-radius: 99px; background: #fff; color: var(--azul-900); font-weight: 700; font-size: .85rem; cursor: pointer; transition: transform 140ms var(--suave); }
+.cabecera .idioma:active { transform: scale(.97); }
+.idioma svg { width: 18px; height: 18px; }
