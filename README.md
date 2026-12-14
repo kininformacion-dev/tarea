@@ -33,6 +33,15 @@ git push -u origin --all
 
 3. En GitHub: **Settings → Pages → Deploy from a branch → `main` / `(root)`**.
 
+## Dónde está cada actividad
+
+| Actividad | HTML | CSS | JavaScript |
+|---|---|---|---|
+| 1. Estructura | `index.html` | `css/base.css`, `css/componentes.css`, `css/secciones.css` | `js/idioma.js`, `js/calculadora.js` |
+| 2. Estilos y multimedia | `index.html` (banda, listas, imágenes) | `css/multimedia.css`, `css/responsive.css` | `js/interfaz.js` |
+| 3. Enlaces y frames | `paginas/documentos.html` (con `iframe`), `paginas/puerto.html`, `paginas/aviso.html` | `css/paginas.css` | |
+| 4. Formulario | `paginas/formulario.html` | `css/formulario.css` | `js/formulario.js` |
+
 ## Ramas
 
 | Rama | Contenido |
@@ -48,7 +57,7 @@ git push -u origin --all
 | Archivo | Qué hace |
 |---|---|
 | `index.html` | Estructura: `header`, `nav`, `main`, `section`, `article`, `footer` |
-| `css/` | `base`, `componentes`, `portada`, `multimedia`, `movimiento`, `secciones` y `responsive` |
+| `css/` | `base`, `componentes`, `portada`, `multimedia`, `movimiento`, `secciones`, `formulario` y `responsive` |
 | `js/idioma.js` | Textos en español e inglés |
 | `js/calculadora.js` | Costo estimado de ejemplo |
 | `js/app.js` | Animaciones con el scroll |
@@ -57,7 +66,7 @@ git push -u origin --all
 | `js/portada.js` | Entrada, cursor, carrusel de productos y carta |
 | `js/escenas.js`, `js/modelos.js` | Mar, globo y barco en 3D |
 | `js/tierra.js` | Puntos de los continentes |
-| `paginas/` | Documentos y destinos, ficha del puerto (en `iframe`), asesoría y aviso académico |
+| `paginas/` | Documentos y destinos, ficha del puerto (en `iframe`), formulario y aviso académico |
 | `tests/` | Pruebas con Playwright (`npx playwright test`) |
 
 ## Créditos

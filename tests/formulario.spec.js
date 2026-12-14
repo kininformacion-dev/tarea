@@ -1,7 +1,7 @@
 const { test, expect } = require('@playwright/test');
 
 test('el formulario vacío muestra los errores y enfoca el primero', async ({ page }) => {
-  await page.goto('/paginas/asesoria.html');
+  await page.goto('/paginas/formulario.html');
   await page.getByRole('button', { name: 'Revisar solicitud' }).click();
   await expect(page.locator('.error:not(:empty)')).toHaveCount(6);
   await expect(page.getByLabel('Nombre y apellido')).toBeFocused();
@@ -9,14 +9,14 @@ test('el formulario vacío muestra los errores y enfoca el primero', async ({ pa
 });
 
 test('rechaza un correo incompleto', async ({ page }) => {
-  await page.goto('/paginas/asesoria.html');
+  await page.goto('/paginas/formulario.html');
   await page.getByLabel('Correo electrónico').fill('prueba@dominio');
   await page.getByLabel('Nombre y apellido').focus();
   await expect(page.locator('#error-correo')).toContainText('correo válido');
 });
 
 test('completo, muestra el resumen sin interpretar HTML', async ({ page }) => {
-  await page.goto('/paginas/asesoria.html');
+  await page.goto('/paginas/formulario.html');
   await page.getByLabel('Nombre y apellido').fill('Persona de Prueba');
   await page.getByLabel('Correo electrónico').fill('prueba@example.com');
   await page.getByLabel('Producto').selectOption('cacao');

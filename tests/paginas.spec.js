@@ -1,7 +1,7 @@
 const { test, expect } = require('@playwright/test');
 
 test('los enlaces locales llevan a páginas que existen', async ({ page, request }) => {
-  for (const ruta of ['/', '/paginas/documentos.html', '/paginas/aviso.html', '/paginas/asesoria.html']) {
+  for (const ruta of ['/', '/paginas/documentos.html', '/paginas/aviso.html', '/paginas/formulario.html']) {
     await page.goto(ruta);
     const enlaces = await page.$$eval('a[href]', (as) => as.map((a) => a.href).filter((h) => h.startsWith(location.origin)));
     for (const enlace of new Set(enlaces)) {

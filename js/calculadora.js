@@ -20,7 +20,7 @@ function calcular() {
   const [min, max] = aereo ? [3, 7] : d.dias;
 
   // el formulario de asesoría se abre con lo que ya elegiste
-  document.querySelector('#solicitar').href = 'paginas/asesoria.html?' + new URLSearchParams(
+  document.querySelector('#solicitar').href = 'paginas/formulario.html?' + new URLSearchParams(
     { producto: producto.value, destino: destino.value, kilos: kilos.value, transporte: transporte.value });
 
   escribir('#pais', TEXTOS[idiomaActual]['pais.' + destino.value]);
